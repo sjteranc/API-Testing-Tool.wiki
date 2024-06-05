@@ -1,6 +1,3 @@
-Welcome to the API-Testing-Tool wiki!
-
-We are going see some concepts
 
 ### GitFlow
 
