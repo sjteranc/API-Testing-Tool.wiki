@@ -2,7 +2,7 @@
 
 ## Overview
 
-**ASP.NET Core Web API** es un marco de trabajo poderoso para construir servicios RESTful en .NET. Proporciona una forma robusta y flexible de crear servicios HTTP que pueden ser consumidos por una amplia gama de clientes, incluidos navegadores, dispositivos móviles y otros servicios web. Este wiki tiene como objetivo proporcionar una visión general de ASP.NET Core Web API, sus conceptos básicos, configuración, mejores prácticas y más.
+**ASP.NET Core Web API** is a powerful framework for building RESTful services on .NET. It provides a robust and flexible way to create HTTP services that can be consumed by a wide range of clients, including browsers, mobile devices, and other web services. This wiki aims to provide an overview of ASP.NET Core Web API, its basic concepts, setup, best practices, and more.
 
 ---
 
@@ -23,7 +23,7 @@
 
 ## Introduction
 
-ASP.NET Core Web API es parte del marco ASP.NET Core, diseñado para construir aplicaciones web escalables y de alto rendimiento. Proporciona un enfoque moderno para el desarrollo web con inyección de dependencias integrada, middleware y un pipeline modular.
+ASP.NET Core Web API is part of the ASP.NET Core framework, designed to build scalable and high-performance web applications. It provides a modern approach to web development with built-in dependency injection, middleware, and a modular pipeline.
 
 ---
 
@@ -31,19 +31,19 @@ ASP.NET Core Web API es parte del marco ASP.NET Core, diseñado para construir a
 
 ### Middleware
 
-Los componentes middleware forman el pipeline de procesamiento de solicitudes en ASP.NET Core. Cada componente puede manejar solicitudes y respuestas, habilitando características como registro, autenticación y manejo de errores.
+Middleware components form the request processing pipeline in ASP.NET Core. Each component can handle requests and responses, enabling features like logging, authentication, and error handling.
 
 ### Dependency Injection
 
-ASP.NET Core tiene soporte integrado para la inyección de dependencias (DI), un patrón de diseño que promueve el acoplamiento flexible y la capacidad de prueba al inyectar dependencias en objetos en lugar de codificarlas.
+ASP.NET Core has built-in support for dependency injection (DI), a design pattern that promotes loose coupling and testability by injecting dependencies into objects rather than hard-coding them.
 
 ### Routing
 
-El enrutamiento en ASP.NET Core Web API es el proceso de mapear solicitudes HTTP a métodos de acción correspondientes en los controladores. Soporta enrutamiento basado en atributos y en convenciones.
+Routing in ASP.NET Core Web API is the process of mapping HTTP requests to corresponding action methods in controllers. It supports both attribute-based and convention-based routing.
 
 ### Controllers and Actions
 
-Los controladores son clases que manejan solicitudes HTTP. Cada método público en una clase de controlador es una acción que corresponde a un punto final específico.
+Controllers are classes that handle HTTP requests. Each public method in a controller class is an action that corresponds to a specific endpoint.
 
 ---
 
@@ -51,90 +51,81 @@ Los controladores son clases que manejan solicitudes HTTP. Cada método público
 
 ### Project Initialization
 
-Para crear un nuevo proyecto ASP.NET Core Web API, puedes usar la CLI de .NET:
+To create a new ASP.NET Core Web API project, you can use the .NET CLI:
 
 ```bash
 dotnet new webapi -n MyApi
 cd MyApi
 dotnet run
 ```
----
+### Configuration Files
+ASP.NET Core uses appsettings.json for configurations. You can define environment-specific configurations by creating files like appsettings.Development.json.
 
-## Configuration Files
+### Startup Class
+The Startup class is where you configure services and the request processing pipeline. It includes methods like ConfigureServices to add services to the DI container and Configure to define middleware.
 
-ASP.NET Core usa appsettings.json para configuraciones. Puedes definir configuraciones específicas del entorno creando archivos como appsettings.Development.json.
-
-## Startup Class
-
-La clase Startup es donde configuras servicios y el pipeline de procesamiento de solicitudes. Incluye métodos como ConfigureServices para agregar servicios al contenedor DI y Configure para definir middleware.
 ---
 
 ## Building RESTful Services
-
 ### CRUD Operations
-
-Implementar operaciones CRUD (Crear, Leer, Actualizar, Eliminar) es sencillo en ASP.NET Core Web API. Usa los métodos HTTP apropiados (POST, GET, PUT, DELETE) en tus métodos de acción.
+Implementing CRUD (Create, Read, Update, Delete) operations is straightforward in ASP.NET Core Web API. Use the appropriate HTTP methods (POST, GET, PUT, DELETE) in your action methods.
 
 ### Data Access
-
-Entity Framework Core (EF Core) se usa comúnmente para el acceso a datos en aplicaciones ASP.NET Core. Te permite interactuar con la base de datos utilizando consultas LINQ y proporciona características como migraciones para gestionar cambios en el esquema.
+Entity Framework Core (EF Core) is commonly used for data access in ASP.NET Core applications. It allows you to interact with the database using LINQ queries and provides features like migrations to manage schema changes.
 
 ### Model Binding and Validation
-
-ASP.NET Core enlaza automáticamente los datos de las solicitudes HTTP a los parámetros de los métodos de acción y a las propiedades de los modelos. Puedes usar anotaciones de datos para aplicar reglas de validación en tus modelos.
+ASP.NET Core automatically binds HTTP request data to action method parameters and model properties. You can use data annotations to apply validation rules to your models.
 
 ### Returning Responses
+Action methods return various types of results, such as Ok, NotFound, and BadRequest, which correspond to different HTTP status codes.
 
-Los métodos de acción devuelven varios tipos de resultados, como Ok, NotFound, y BadRequest, que corresponden a diferentes códigos de estado HTTP.
 ---
 
-## Security
-
+##Security
 ### Authentication and Authorization
-
-ASP.NET Core soporta varios mecanismos de autenticación, incluyendo JWT, OAuth2 y ASP.NET Core Identity. La autorización se puede implementar usando roles, políticas y claims.
+ASP.NET Core supports various authentication mechanisms, including JWT, OAuth2, and ASP.NET Core Identity. Authorization can be implemented using roles, policies, and claims.
 
 ### Securing Endpoints
-
-Usa atributos como [Authorize] para asegurar tus puntos finales de API y garantizar que solo los usuarios autenticados puedan acceder a ellos.
+Use attributes like [Authorize] to secure your API endpoints and ensure that only authenticated users can access them.
 
 ### Common Security Practices
+Implement measures such as Cross-Origin Resource Sharing (CORS) policies, input validation, and secure data handling to protect your API from common vulnerabilities.
 
-Implementa medidas como políticas de CORS (Cross-Origin Resource Sharing), validación de entradas y manejo seguro de datos para proteger tu API contra vulnerabilidades comunes.
----
-
-## Advanced Features
-
-### API Versioning
-
-ASP.NET Core proporciona herramientas para versionar tu API, asegurando compatibilidad hacia atrás y transiciones suaves entre diferentes versiones.
+### Advanced Features
+API Versioning
+ASP.NET Core provides tools for versioning your API, ensuring backward compatibility and smooth transitions between different versions.
 
 ### Filtering and Pagination
-
-Implementa filtrado y paginación para manejar eficientemente grandes conjuntos de datos. Usa parámetros de consulta para controlar los datos devueltos por tus puntos finales.
+Implement filtering and pagination to efficiently handle large data sets. Use query parameters to control the data returned by your endpoints.
 
 ### Asynchronous Programming
+Leverage asynchronous programming with the async and await keywords to improve the scalability and responsiveness of your API.
 
-Aprovecha la programación asíncrona con las palabras clave async y await para mejorar la escalabilidad y la capacidad de respuesta de tu API.
+### Error Handling and Logging
+Implement global error handling using middleware and log important events and errors using the built-in logging framework.
 
-### Error Handling and Loggin
-
-Implementa manejo global de errores utilizando middleware y registra eventos y errores importantes utilizando el marco de registro integrado.
 ---
+
+## Testing and Debugging
+### Unit Testing
+Write unit tests for your controllers and services using frameworks like xUnit or NUnit. Mock dependencies to isolate the code you are testing.
+
+### Integration Testing
+Perform integration testing to verify the behavior of your entire application, including its interaction with external systems.
+
+### Tools
+Use tools like Postman for manual testing and debugging of your API endpoints.
+
+---
+
 ## Deployment and Maintenance
-
 ### Deployment Strategies
-
-Despliega tu ASP.NET Core Web API en varios entornos como Azure, AWS o servidores locales. Usa contenedores con Docker para despliegues consistentes.
+Deploy your ASP.NET Core Web API to various environments like Azure, AWS, or on-premises servers. Use containers with Docker for consistent deployments.
 
 ### CI/CD Pipelines
-
-Configura pipelines de CI/CD utilizando herramientas como GitHub Actions, Azure DevOps o Jenkins para automatizar los procesos de compilación, prueba y despliegue.
+Set up CI/CD pipelines using tools like GitHub Actions, Azure DevOps, or Jenkins to automate build, test, and deployment processes.
 
 ### Monitoring and Logging
-
-Monitorea tu API en producción utilizando herramientas como Application Insights o ELK Stack (Elasticsearch, Logstash, Kibana). Implementa registro estructurado para obtener mejores insights.
----
-
+Monitor your API in production using tools like Application Insights or ELK Stack (Elasticsearch, Logstash, Kibana). Implement structured logging for better insights.
 
 
